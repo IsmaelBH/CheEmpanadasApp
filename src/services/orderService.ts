@@ -5,6 +5,7 @@ import {
 } from "firebase/firestore";
 
 import { db } from "./firebase";
+import { calculateOrderPricing } from "./pricingService";
 
 import type { CartItem } from "../features/cart/cartSlice";
 
@@ -23,17 +24,23 @@ interface CreateOrderData {
 }
 
 export const createOrder = async (data: CreateOrderData) => {
+    // Organizamos los productos del pedido.
     const items: Record<string, number> = {};
 
     data.items.forEach((item) => {
         items[item.productId] = item.quantity;
     });
 
+    // Calculamos la cantidad total.
     const totalQuantity = data.items.reduce(
         (total, item) => total + item.quantity,
         0
     );
 
+    // Calculamos los precios con las promociones vigentes.
+    const pricing = calculateOrderPricing(totalQuantity);
+
+    // Construimos el documento del pedido.
     const orderData = {
         customerName: data.customerName.trim(),
         customerPhone: data.customerPhone.trim(),
@@ -55,9 +62,20 @@ export const createOrder = async (data: CreateOrderData) => {
         items,
         totalQuantity,
 
-        status: "pending",
+        // Información económica del pedido.
+        regularTotal: pricing.regularTotal,
+        discount: pricing.discount,
+        total: pricing.total,
 
-        priceStatus: "pending",
+        pricing: {
+            promotion6: pricing.promotion6,
+            promotion12: pricing.promotion12,
+            individual: pricing.individual,
+        },
+
+        status: "pending",
+        priceStatus: "calculated",
+
         createdAt: serverTimestamp(),
     };
 

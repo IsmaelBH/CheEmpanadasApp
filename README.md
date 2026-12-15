@@ -1,56 +1,220 @@
-# Welcome to your Expo app 👋
+# 🥟 CHE! EMPANADAS
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+### Aplicación móvil de pedidos y administración de empanadas
 
-## Get started
+Che Empanadas es una aplicación desarrollada con React Native y Expo que permite consultar productos, armar pedidos, aplicar promociones y gestionar las compras desde un panel administrativo conectado a Firebase.
 
-1. Install dependencies
+El proyecto busca resolver el flujo completo de compra de un pequeño emprendimiento gastronómico, desde la selección de productos hasta la administración de pedidos.
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+## 🚀 Tecnologías utilizadas
 
-   ```bash
-   npx expo start
-   ```
+| Tecnología | Uso |
+|---|---|
+| React Native | Desarrollo de la aplicación móvil |
+| Expo SDK 58 | Entorno de desarrollo |
+| TypeScript | Tipado estático |
+| Expo Router | Navegación |
+| Redux Toolkit | Gestión del estado global |
+| React Redux | Integración de Redux |
+| Firebase Authentication | Autenticación administrativa |
+| Cloud Firestore | Base de datos |
+| AsyncStorage | Persistencia de autenticación |
+| React Native Safe Area Context | Adaptación a distintas pantallas |
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## ✨ Funcionalidades implementadas
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 🛒 Catálogo y carrito
+- Visualización de productos desde Firestore.
+- Selección de diferentes sabores.
+- Administración de cantidades.
+- Carrito global gestionado con Redux Toolkit.
 
-## Get a fresh project
+### 💰 Sistema de precios y promociones
+- Precio individual: $120 UYU.
+- Promoción acumulable: cada grupo de 6 empanadas cuesta $600 UYU.
+- Combinación libre de sabores.
+- Cálculo automático de descuentos.
+- Cálculo centralizado mediante un servicio de precios.
 
-When you're ready, run:
+Ejemplos:
 
-```bash
-npm run reset-project
+| Cantidad | Total |
+|---:|---:|
+| 3 | $360 |
+| 5 | $600 |
+| 6 | $600 |
+| 7 | $720 |
+| 12 | $1.200 |
+| 13 | $1.320 |
+| 18 | $1.800 |
+
+### 📦 Checkout
+- Registro de datos del cliente.
+- Selección de delivery o retiro.
+- Dirección y referencias de entrega.
+- Selección de medios de pago.
+- Resumen detallado de la compra.
+- Validación de pedido mínimo de 3 empanadas.
+
+### 🔥 Firebase
+- Integración con Firebase Authentication.
+- Persistencia de sesión administrativa.
+- Almacenamiento de pedidos en Cloud Firestore.
+- Actualización de pedidos en tiempo real.
+- Reglas de seguridad para las operaciones sobre Firestore.
+
+### 🔐 Panel administrativo
+- Acceso restringido a un administrador autorizado.
+- Visualización de pedidos en tiempo real.
+- Información del cliente y productos solicitados.
+- Visualización de cantidades, descuentos y totales.
+- Gestión de estados:
+  - Pendiente.
+  - Confirmado.
+  - Preparando.
+  - Listo.
+  - Entregado.
+  - Cancelado.
+
+---
+
+## 🏗️ Arquitectura del proyecto
+
+La aplicación utiliza una organización modular para separar navegación, funcionalidades, estado global y servicios externos.
+
+```text
+src/
+├── app/
+│   ├── admin/
+│   │   ├── dashboard.tsx
+│   │   ├── index.tsx
+│   │   └── login.tsx
+│   ├── _layout.tsx
+│   ├── index.tsx
+│   ├── cart.tsx
+│   └── checkout.tsx
+│
+├── data/
+│   └── products.ts
+│
+├── features/
+│   └── cart/
+│       ├── cartSlice.ts
+│       └── cartSelectors.ts
+│
+├── services/
+│   ├── adminService.ts
+│   ├── firebase.ts
+│   ├── orderService.ts
+│   ├── pricingService.ts
+│   └── productService.ts
+│
+└── store/
+    ├── hooks.ts
+    └── index.ts
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+---
 
-### Other setup steps
+## ⚙️ Instalación y ejecución
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Requisitos
 
-## Learn more
+- Node.js.
+- npm.
+- Expo Go o un emulador Android.
+- Cuenta de Firebase.
 
-To learn more about developing your project with Expo, look at the following resources:
+### 1. Clonar el repositorio
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+git clone https://github.com/IsmaelBH/CheEmpanadasApp.git
+```
 
-## Join the community
+### 2. Ingresar al proyecto
 
-Join our community of developers creating universal apps.
+```bash
+cd CheEmpanadasApp
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 3. Instalar dependencias
+
+```bash
+npm install
+```
+
+### 4. Configurar Firebase
+
+Crear un proyecto en Firebase Console y habilitar:
+
+- Firebase Authentication con Email/Password.
+- Cloud Firestore.
+
+Configurar los datos del proyecto en:
+
+```text
+src/services/firebase.ts
+```
+
+Crear la colección `products` con los productos disponibles y configurar las reglas de seguridad de Firestore.
+
+Crear el usuario administrador en Firebase Authentication y autorizar su UID en los servicios y reglas correspondientes.
+
+### 5. Iniciar la aplicación
+
+```bash
+npx expo start
+```
+
+Para ejecutar directamente en web:
+
+```bash
+npm run web
+```
+
+---
+
+## 🧪 Validaciones técnicas
+
+Comandos utilizados durante el desarrollo:
+
+```bash
+npx tsc --noEmit
+```
+
+```bash
+npm audit
+```
+
+```bash
+npx expo-doctor
+```
+
+---
+
+## 🗺️ Roadmap
+
+Funcionalidades previstas para futuras versiones:
+
+- [ ] Asistente conversacional integrado con Inteligencia Artificial.
+- [ ] Notificaciones de nuevos pedidos.
+- [ ] Historial detallado de compras.
+- [ ] Estadísticas y reportes de ventas.
+- [ ] Integración con una plataforma de pagos.
+- [ ] Pruebas automatizadas.
+
+---
+
+## 👨‍💻 Autor
+
+Proyecto desarrollado como parte de un proceso de formación y desarrollo profesional en aplicaciones móviles.
+
+**Tecnologías principales:** React Native · Expo · TypeScript · Redux Toolkit · Firebase.
+
+---
+
+*Che Empanadas — Una experiencia digital para simplificar los pedidos.*

@@ -38,8 +38,21 @@ export interface Order {
     address: string;
     references: string;
     paymentMethod: "cash" | "brou" | "prex";
+
     items: Record<string, number>;
     totalQuantity: number;
+
+    // Información económica
+    regularTotal?: number;
+    discount?: number;
+    total?: number;
+
+    pricing?: {
+        promotion6: number;
+        promotion12: number;
+        individual: number;
+    };
+
     status: OrderStatus;
     priceStatus: string;
     createdAt: Timestamp | null;

@@ -55,12 +55,10 @@ export default function CartScreen() {
 
     const nextPromotionMessage =
         totalQuantity < 6
-            ? `¡Agregá ${6 - totalQuantity} más y conseguí la promo de 6!`
-            : totalQuantity < 12
-                ? `¡Agregá ${12 - totalQuantity} más y aprovechá la promo de 12!`
-                : totalQuantity % 12 === 0
-                    ? "¡Excelente! Estás aprovechando la promo de docena."
-                    : "¡Tu promoción ya está aplicada!";
+            ? `¡Agregá ${6 - totalQuantity} más y conseguí la promo de 6 por $600!`
+            : totalQuantity % 6 === 0
+                ? "¡Excelente! Ya estás aprovechando todas tus promociones."
+                : `¡Agregá ${6 - (totalQuantity % 6)} más y activá otra promo de $600!`;
 
     const getProduct = (productId: string) =>
         PRODUCTS.find((product) => product.id === productId);

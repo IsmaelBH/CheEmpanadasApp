@@ -507,17 +507,6 @@ Número de pedido: ${orderId}`,
                             </Text>
                         </View>
 
-                        {pricing.promotion12 > 0 && (
-                            <View style={styles.summaryRow}>
-                                <Text style={styles.promotionLabel}>
-                                    Promo docena × {pricing.promotion12}
-                                </Text>
-                                <Text style={styles.promotionValue}>
-                                    {formatPrice(pricing.promotion12 * 1150)}
-                                </Text>
-                            </View>
-                        )}
-
                         {pricing.promotion6 > 0 && (
                             <View style={styles.summaryRow}>
                                 <Text style={styles.promotionLabel}>

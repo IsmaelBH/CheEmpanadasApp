@@ -72,6 +72,8 @@ export default function AdminDashboardScreen() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
+    const formatPrice = (amount: number) => `$${amount.toLocaleString("es-UY")}`;
+
     useEffect(() => {
         let unsubscribeOrders: (() => void) | undefined;
 
@@ -396,9 +398,44 @@ export default function AdminDashboardScreen() {
                                     </Text>
                                 </View>
 
-                                <Text style={styles.pricePending}>
-                                    Precio pendiente de confirmar
-                                </Text>
+                                {typeof order.total === "number" ? (
+                                    <View style={{ marginTop: 12 }}>
+                                        {typeof order.regularTotal === "number" && (
+                                            <View style={styles.infoRow}>
+                                                <Text style={styles.infoLabel}>
+                                                    Precio sin promociones
+                                                </Text>
+                                                <Text style={styles.infoValue}>
+                                                    {formatPrice(order.regularTotal)}
+                                                </Text>
+                                            </View>
+                                        )}
+
+                                        {typeof order.discount === "number" && order.discount > 0 && (
+                                            <View style={styles.infoRow}>
+                                                <Text style={styles.infoLabel}>
+                                                    Descuento aplicado
+                                                </Text>
+                                                <Text style={styles.discountValue}>
+                                                    -{formatPrice(order.discount)}
+                                                </Text>
+                                            </View>
+                                        )}
+
+                                        <View style={styles.totalRow}>
+                                            <Text style={styles.totalLabel}>
+                                                TOTAL DEL PEDIDO
+                                            </Text>
+                                            <Text style={styles.orderPrice}>
+                                                {formatPrice(order.total)}
+                                            </Text>
+                                        </View>
+                                    </View>
+                                ) : (
+                                    <Text style={styles.pricePending}>
+                                        Precio pendiente de confirmar
+                                    </Text>
+                                )}
 
                                 {nextStatus && (
                                     <Pressable
@@ -745,6 +782,18 @@ const styles = StyleSheet.create({
         fontWeight: "800",
         textAlign: "right",
         marginTop: 7,
+    },
+
+    discountValue: {
+        color: COLORS.green,
+        fontSize: 11,
+        fontWeight: "800",
+    },
+
+    orderPrice: {
+        color: COLORS.yellow,
+        fontSize: 22,
+        fontWeight: "900",
     },
 
     statusButton: {
